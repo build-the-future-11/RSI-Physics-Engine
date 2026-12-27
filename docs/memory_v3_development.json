@@ -1,0 +1,67 @@
+{
+  "purpose": "development only",
+  "support_seed": 101,
+  "validation_seed": 110101,
+  "families": {
+    "oscillator": {
+      "rk4": 2.3055172721967932e-05,
+      "operator_memory": 1.9195294642018985e-06,
+      "fixed_defect_1": 4.784778372713997e-06,
+      "fixed_defect_1_2": 4.687087858220802e-06,
+      "old_memory_rk4_residual_median_scale_ratio": 2.1090203481073817,
+      "operator_diagnostics_mean": [
+        0.9702362503668989,
+        0.8660151068080362,
+        0.7571905814806149
+      ]
+    },
+    "pendulum": {
+      "rk4": 6.137295885702283e-05,
+      "operator_memory": 8.502927682160615e-06,
+      "fixed_defect_1": 1.0027758837595046e-05,
+      "fixed_defect_1_2": 1.1277197696297183e-05,
+      "old_memory_rk4_residual_median_scale_ratio": 1.712921874578835,
+      "operator_diagnostics_mean": [
+        0.9882755421132278,
+        0.9760113413140636,
+        0.911756701905593
+      ]
+    },
+    "projectile": {
+      "rk4": 2.277129657608272e-06,
+      "operator_memory": 4.251432858610739e-06,
+      "fixed_defect_1": 2.3296771847901358e-06,
+      "fixed_defect_1_2": 2.4124619863045373e-06,
+      "old_memory_rk4_residual_median_scale_ratio": 2.822415565413004,
+      "operator_diagnostics_mean": [
+        0.25085908199785845,
+        0.8760834723742672,
+        0.7464185322510688
+      ]
+    },
+    "orbit": {
+      "rk4": 5.627384153926649e-07,
+      "operator_memory": 1.5287011750563321e-07,
+      "fixed_defect_1": 3.5308347806121454e-07,
+      "fixed_defect_1_2": 3.248979765385138e-07,
+      "old_memory_rk4_residual_median_scale_ratio": 7.527820902954471,
+      "operator_diagnostics_mean": [
+        0.7915943076865184,
+        0.8398840719561912,
+        0.8243385072937685
+      ]
+    },
+    "heat": {
+      "rk4": 6.121594393317816e-06,
+      "operator_memory": 7.865363440091721e-07,
+      "fixed_defect_1": 6.09307708286706e-07,
+      "fixed_defect_1_2": 1.9236409079701466e-06,
+      "old_memory_rk4_residual_median_scale_ratio": 4.741336526553512,
+      "operator_diagnostics_mean": [
+        0.9654808187270374,
+        0.9203022519870288,
+        0.6452328054329103
+      ]
+    }
+  }
+}

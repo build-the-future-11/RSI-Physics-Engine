@@ -1,0 +1,37 @@
+{
+  "filename": "memory_v3_seed101.pt",
+  "bytes": 731081,
+  "sha256": "1686e33c7cde5c24fc45f2d18c3dc562f6d376d654d5c557cabb1d009a6973f6",
+  "seed": 101,
+  "selection": "Designated before final testing, not selected by performance",
+  "format_version": 3,
+  "feature_schema": "physics-five-error-v1",
+  "dtype": "float64",
+  "epochs": 40,
+  "samples_per_system": 768,
+  "support_count": 1280,
+  "retained_engrams": 1207,
+  "gradient_query_count": 2560,
+  "dataset_fingerprint": "4fac429301251bf593383b63edee7c6dd9a886d999bc87e814de9212de569198",
+  "config": {
+    "latent_dim": 24,
+    "hidden_dim": 48,
+    "rounds": 2,
+    "ema_decay": 0.99,
+    "communication": true,
+    "memory": true,
+    "neighbors": 32,
+    "ridge": 0.0001,
+    "radius": 2.5,
+    "error_floor": 1e-10
+  },
+  "environment": {
+    "python": "3.12.14",
+    "platform": "macOS-26.5.2-arm64-arm-64bit",
+    "dependencies": {
+      "numpy": "2.5.5",
+      "torch": "2.16.0",
+      "scipy": "1.18.1"
+    }
+  }
+}

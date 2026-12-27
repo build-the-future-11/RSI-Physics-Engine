@@ -25,3 +25,4 @@ jobs:
       - run: rsi-physics demo --steps 30 --output runs/ci-demo
       - run: rsi-physics simulate --system heat --steps 10 --output runs/ci-heat
       - run: rsi-physics simulate --system projectile --steps 10 --checkpoint checkpoints/cooperative_seed7.pt --output runs/ci-cooperative
+      - run: rsi-physics simulate --system pendulum --steps 10 --checkpoint checkpoints/memory_v3_seed101.pt --output runs/ci-memory-v3

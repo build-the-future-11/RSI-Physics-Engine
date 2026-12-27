@@ -13,4 +13,5 @@ runs/
 !.env.example
 *.pt
 !checkpoints/cooperative_seed7.pt
+!checkpoints/memory_v3_seed101.pt
 *.npz

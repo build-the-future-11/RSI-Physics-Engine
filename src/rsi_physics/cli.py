@@ -108,6 +108,17 @@ def main(argv=None):
     cooperative_parser.add_argument("--batch-size", type=int, default=128)
     cooperative_parser.add_argument("--evaluation-samples", type=int, default=128)
     cooperative_parser.add_argument("--rollout-steps", type=int, default=50)
+    memory_parser = commands.add_parser(
+        "train-memory", help="Train calibrated error-operator memory and compare against RK4"
+    )
+    memory_parser.add_argument("--output", default="runs/memory-v3")
+    memory_parser.add_argument("--epochs", type=int, default=40)
+    memory_parser.add_argument("--samples-per-system", type=int, default=768)
+    memory_parser.add_argument("--seeds", type=int, nargs="+", default=[101, 211, 307])
+    memory_parser.add_argument("--batch-size", type=int, default=128)
+    memory_parser.add_argument("--evaluation-samples", type=int, default=256)
+    memory_parser.add_argument("--rollout-steps", type=int, default=100)
+    memory_parser.add_argument("--initial-conditions", type=int, default=2)
     simulation_parser = commands.add_parser(
         "simulate", help="Run a multi-system simulation with optional learned cooperation"
     )
@@ -144,6 +155,16 @@ def main(argv=None):
             from .cooperative_training import train_cooperative
 
             report = train_cooperative(**args)
+            print(
+                json.dumps(
+                    {"seeds": [run["seed"] for run in report["runs"]], "output": args["output"]},
+                    indent=2,
+                )
+            )
+        elif command == "train-memory":
+            from .memory_training import train_memory
+
+            report = train_memory(**args)
             print(
                 json.dumps(
                     {"seeds": [run["seed"] for run in report["runs"]], "output": args["output"]},

@@ -45,10 +45,10 @@ def simulate(output, system="projectile", steps=100, dt=None, checkpoint=None):
     if checkpoint:
         import torch
 
-        from .cooperative import CooperativeJEPA
+        from .memory_jepa import load_physics_model
 
         torch.set_num_threads(2)
-        model = CooperativeJEPA.load(checkpoint)
+        model = load_physics_model(checkpoint)
     network = CorrectionNetwork(solver_agents(), validator=dynamics_score, max_rounds=1)
     trajectories = {name: [start.state.copy()] for name in ("reference", "euler", "rk4", "network")}
     trace = []
@@ -59,8 +59,10 @@ def simulate(output, system="projectile", steps=100, dt=None, checkpoint=None):
         context = DynamicsContext(start.system, trajectories["network"][-1], start.dt)
         if model is not None:
             from .cooperative import predict_context
+            from .memory_jepa import MemoryJEPA, predict_memory_context
 
-            result, communication = predict_context(model, context)
+            predict = predict_memory_context if isinstance(model, MemoryJEPA) else predict_context
+            result, communication = predict(model, context)
         else:
             result, communication = network.correct(context), []
         trajectories["network"].append(result.state)
