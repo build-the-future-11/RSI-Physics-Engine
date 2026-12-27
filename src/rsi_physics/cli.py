@@ -98,6 +98,28 @@ def main(argv=None):
     train_parser.add_argument("--samples", type=int, default=2048)
     train_parser.add_argument("--seed", type=int, default=7)
     train_parser.add_argument("--batch-size", type=int, default=128)
+    cooperative_parser = commands.add_parser(
+        "train-cooperative", help="Train and benchmark communicating agents across five systems"
+    )
+    cooperative_parser.add_argument("--output", default="runs/cooperative")
+    cooperative_parser.add_argument("--epochs", type=int, default=40)
+    cooperative_parser.add_argument("--samples-per-system", type=int, default=512)
+    cooperative_parser.add_argument("--seeds", type=int, nargs="+", default=[7, 17, 27])
+    cooperative_parser.add_argument("--batch-size", type=int, default=128)
+    cooperative_parser.add_argument("--evaluation-samples", type=int, default=128)
+    cooperative_parser.add_argument("--rollout-steps", type=int, default=50)
+    simulation_parser = commands.add_parser(
+        "simulate", help="Run a multi-system simulation with optional learned cooperation"
+    )
+    simulation_parser.add_argument("--output", default="runs/simulation")
+    simulation_parser.add_argument(
+        "--system",
+        choices=["oscillator", "pendulum", "projectile", "orbit", "heat"],
+        default="projectile",
+    )
+    simulation_parser.add_argument("--steps", type=int, default=100)
+    simulation_parser.add_argument("--dt", type=float)
+    simulation_parser.add_argument("--checkpoint")
     args = vars(parser.parse_args(argv))
     command = args.pop("command")
     try:
@@ -113,14 +135,41 @@ def main(argv=None):
                     indent=2,
                 )
             )
-        else:
+        elif command == "train":
             from .training import train
 
             report = train(**args)
             print(json.dumps({"test": report["test"], "output": args["output"]}, indent=2))
+        elif command == "train-cooperative":
+            from .cooperative_training import train_cooperative
+
+            report = train_cooperative(**args)
+            print(
+                json.dumps(
+                    {"seeds": [run["seed"] for run in report["runs"]], "output": args["output"]},
+                    indent=2,
+                )
+            )
+        else:
+            from .simulation import simulate
+
+            report = simulate(**args)
+            print(
+                json.dumps(
+                    {
+                        "system": report["system"]["kind"],
+                        "normalized_rmse": report["rmse"],
+                        "accepted_steps": report["accepted_steps"],
+                        "output": args["output"],
+                    },
+                    indent=2,
+                )
+            )
     except ModuleNotFoundError as exc:
-        if exc.name == "torch":
-            parser.error("PyTorch is optional. Install with: pip install -e '.[train]'")
+        if exc.name in {"torch", "scipy"}:
+            parser.error(
+                "Install physics reference/training dependencies with: pip install -e '.[train]'"
+            )
         raise
     except (ValueError, FileNotFoundError) as exc:
         parser.error(str(exc))

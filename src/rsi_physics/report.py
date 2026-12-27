@@ -24,9 +24,10 @@ input[type=range]{width:100%}pre{white-space:pre-wrap;font-size:12px;line-height
 @media(max-width:650px){.grid{grid-template-columns:1fr}h1{font-size:30px}}
 </style></head><body>
 <div class="eyebrow">RSI / PHYSICS ENGINE</div><h1>Many specialists. One corrected state.</h1>
-<p id="parameters"></p><p>Independent closed-loop rollouts, compared with the exact oscillator solution.</p>
+<p id="parameters"></p><p>Independent closed-loop rollouts, compared with a separate reference solution.</p>
 <div class="grid" id="metrics"></div>
-<label for="mode">View</label><select id="mode"><option value="position">Position over time</option><option value="velocity">Velocity over time</option><option value="phase">Phase portrait</option><option value="error">State error over time</option></select>
+<label for="mode">View</label><select id="mode"><option value="position">State component over time</option><option value="velocity">Second component over time</option><option value="phase">First two components</option><option value="error">State error over time</option></select>
+<label for="component">Component</label><select id="component"></select>
 <div class="legend" id="legend"></div><svg viewBox="0 0 1000 380" role="img" aria-label="Simulation trajectories" id="chart"></svg>
 <p class="small" id="axes"></p>
 <div class="card"><label for="step">Correction trace · step <span id="stepLabel"></span></label>
@@ -34,12 +35,15 @@ input[type=range]{width:100%}pre{white-space:pre-wrap;font-size:12px;line-height
 <p class="small" id="note"></p>
 <script id="data" type="application/json">__DATA__</script><script>
 const d=JSON.parse(document.getElementById('data').textContent);
-const colors={exact:'#edf4fa',euler:'#ffb17a',rk4:'#b29dff',network:'#70e0bd'};
+const truthKey=d.trajectories.reference?'reference':'exact';
+const colors={[truthKey]:'#edf4fa',euler:'#ffb17a',rk4:'#b29dff',network:'#70e0bd'};
 const visible=new Set(Object.keys(colors)), el=id=>document.getElementById(id);
-el('parameters').textContent=`Unit-mass oscillator · ω ${d.system.omega} · damping ${d.system.damping} · force ${d.system.force} · Δt ${d.dt} · ${d.steps} steps`;
+const componentLabels=d.component_labels||['position','velocity'];
+componentLabels.forEach((name,index)=>{const option=document.createElement('option');option.value=index;option.textContent=name;el('component').append(option)});
+el('parameters').textContent=d.system.kind?`${d.system.kind} · parameters ${d.system.parameters.join(', ')} · Δt ${d.dt} · ${d.steps} steps`:`Unit-mass oscillator · ω ${d.system.omega} · damping ${d.system.damping} · force ${d.system.force} · Δt ${d.dt} · ${d.steps} steps`;
 for(const [name,value] of Object.entries(d.rmse)){
  const box=document.createElement('div');box.className='card';
- const title=document.createElement('div');title.textContent=name.toUpperCase()+' / rollout RMSE';title.style.color=colors[name];
+ const title=document.createElement('div');title.textContent=name.toUpperCase()+' / '+(d.metric_label||'rollout RMSE');title.style.color=colors[name];
  const metric=document.createElement('div');metric.className='metric';metric.textContent=value.toExponential(3);box.append(title,metric);el('metrics').append(box);
 }
 for(const name of Object.keys(colors)){
@@ -49,7 +53,7 @@ for(const name of Object.keys(colors)){
 }
 function draw(){
  const mode=el('mode').value;const series={};
- for(const name of visible){series[name]=d.trajectories[name].map((s,i)=>mode==='phase'?[s[0],s[1]]:[d.time[i],mode==='error'?Math.hypot(s[0]-d.trajectories.exact[i][0],s[1]-d.trajectories.exact[i][1]):s[mode==='velocity'?1:0]])}
+ for(const name of visible){series[name]=d.trajectories[name].map((s,i)=>mode==='phase'?[s[0],s[1]]:[d.time[i],mode==='error'?Math.hypot(...s.map((value,j)=>value-d.trajectories[truthKey][i][j])):s[mode==='velocity'?1:Number(el('component').value)]])}
  const all=Object.values(series).flat();el('chart').replaceChildren();if(!all.length)return;
  let xmin=Infinity,xmax=-Infinity,ymin=Infinity,ymax=-Infinity;
  for(const [x,y] of all){xmin=Math.min(xmin,x);xmax=Math.max(xmax,x);ymin=Math.min(ymin,y);ymax=Math.max(ymax,y)}
@@ -61,10 +65,10 @@ function draw(){
  add('line',{x1:65,y1:Y(y),x2:975,y2:Y(y),stroke:'#304357'});
  add('text',{x:58,y:Y(y)+4,'text-anchor':'end',fill:'#a9bbcb','font-size':11},y.toPrecision(3));
  add('text',{x:X(x),y:355,'text-anchor':'middle',fill:'#a9bbcb','font-size':11},x.toPrecision(3));}
- for(const[name,points]of Object.entries(series))add('polyline',{points:points.map(([x,y])=>`${X(x)},${Y(y)}`).join(' '),fill:'none',stroke:colors[name],'stroke-width':name==='network'?2.5:1.5,'stroke-dasharray':name==='exact'?'5 4':'none'});
- el('axes').textContent=mode==='phase'?'Horizontal: position · Vertical: velocity':`Horizontal: time · Vertical: ${mode==='error'?'Euclidean state error':mode}`;
+ for(const[name,points]of Object.entries(series))add('polyline',{points:points.map(([x,y])=>`${X(x)},${Y(y)}`).join(' '),fill:'none',stroke:colors[name],'stroke-width':name==='network'?2.5:1.5,'stroke-dasharray':name===truthKey?'5 4':'none'});
+ el('axes').textContent=mode==='phase'?`Horizontal: ${componentLabels[0]} · Vertical: ${componentLabels[1]}`:`Horizontal: time · Vertical: ${mode==='error'?'Euclidean state error (physical units)':componentLabels[mode==='velocity'?1:Number(el('component').value)]}`;
 }
 function trace(){const i=Number(el('step').value);el('stepLabel').textContent=String(i+1);el('trace').textContent=JSON.stringify(d.trace[i],null,2)}
-el('step').max=d.steps-1;el('step').addEventListener('input',trace);el('mode').addEventListener('change',draw);
+el('step').max=d.steps-1;el('step').addEventListener('input',trace);el('mode').addEventListener('change',draw);el('component').addEventListener('change',draw);
 el('note').textContent=d.note+` Accepted ${d.accepted_steps}/${d.steps} steps. Agents: ${d.agents.join(', ')}.`;draw();trace();
 </script></body></html>"""

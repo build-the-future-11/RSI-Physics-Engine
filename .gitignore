@@ -12,4 +12,5 @@ runs/
 .env.*
 !.env.example
 *.pt
+!checkpoints/cooperative_seed7.pt
 *.npz

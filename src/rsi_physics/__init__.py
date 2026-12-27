@@ -2,6 +2,14 @@
 
 from .network import CorrectionNetwork, CorrectionResult
 from .physics import Oscillator, PhysicsContext
+from .systems import DynamicalSystem, DynamicsContext
 
-__all__ = ["CorrectionNetwork", "CorrectionResult", "Oscillator", "PhysicsContext"]
-__version__ = "0.1.0"
+__all__ = [
+    "CorrectionNetwork",
+    "CorrectionResult",
+    "Oscillator",
+    "PhysicsContext",
+    "DynamicalSystem",
+    "DynamicsContext",
+]
+__version__ = "0.2.0"

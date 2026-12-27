@@ -1,0 +1,33 @@
+{
+  "filename": "cooperative_seed7.pt",
+  "sha256": "affc99bd472d02acb88fed305b2d32eeab1ef5f226ac062455edd9d7ea148631",
+  "bytes": 297411,
+  "seed": 7,
+  "selection": "Designated before training; not selected by test performance",
+  "format_version": 2,
+  "feature_schema": "physics-five-v1",
+  "epochs": 40,
+  "samples_per_system": 512,
+  "memory_support_count": 640,
+  "gradient_query_count": 1920,
+  "config": {
+    "latent_dim": 24,
+    "hidden_dim": 48,
+    "rounds": 2,
+    "ema_decay": 0.99,
+    "neighbors": 8,
+    "memory_radius": 2.5,
+    "communication": true,
+    "memory": true
+  },
+  "dataset_fingerprint": "f12f192dd5ec2b6ba625511e7662a47fe33f21bd68ffc955146a951147ee47e1",
+  "environment": {
+    "python": "3.12.14",
+    "platform": "macOS-26.5.2-arm64-arm-64bit",
+    "dependencies": {
+      "numpy": "2.5.5",
+      "torch": "2.16.0",
+      "scipy": "1.18.1"
+    }
+  }
+}
