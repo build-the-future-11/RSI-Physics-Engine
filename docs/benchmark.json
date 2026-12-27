@@ -1,0 +1,225 @@
+{
+  "format_version": 1,
+  "seed": 7,
+  "epochs": 40,
+  "training_samples": 2048,
+  "memory_support_samples": 512,
+  "gradient_query_samples": 1536,
+  "split_seeds": {
+    "train": 7,
+    "validation": 8,
+    "test": 9
+  },
+  "config": {
+    "latent_dim": 32,
+    "hidden_dim": 64,
+    "ema_decay": 0.99,
+    "neighbors": 8,
+    "memory_radius": 1.5
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 0.09478803165256977
+    },
+    {
+      "epoch": 2,
+      "loss": 0.08847839385271072
+    },
+    {
+      "epoch": 3,
+      "loss": 0.07919367092351119
+    },
+    {
+      "epoch": 4,
+      "loss": 0.07029371646543343
+    },
+    {
+      "epoch": 5,
+      "loss": 0.06628163469334443
+    },
+    {
+      "epoch": 6,
+      "loss": 0.06211574158320824
+    },
+    {
+      "epoch": 7,
+      "loss": 0.059624939846495785
+    },
+    {
+      "epoch": 8,
+      "loss": 0.05753272771835327
+    },
+    {
+      "epoch": 9,
+      "loss": 0.05696096643805504
+    },
+    {
+      "epoch": 10,
+      "loss": 0.056938743218779564
+    },
+    {
+      "epoch": 11,
+      "loss": 0.05700716252128283
+    },
+    {
+      "epoch": 12,
+      "loss": 0.056808254991968475
+    },
+    {
+      "epoch": 13,
+      "loss": 0.056643545938034855
+    },
+    {
+      "epoch": 14,
+      "loss": 0.05665531878670057
+    },
+    {
+      "epoch": 15,
+      "loss": 0.05649913940578699
+    },
+    {
+      "epoch": 16,
+      "loss": 0.05631594453006983
+    },
+    {
+      "epoch": 17,
+      "loss": 0.05653310256699721
+    },
+    {
+      "epoch": 18,
+      "loss": 0.05641945575674375
+    },
+    {
+      "epoch": 19,
+      "loss": 0.05635960089663664
+    },
+    {
+      "epoch": 20,
+      "loss": 0.05600556513915459
+    },
+    {
+      "epoch": 21,
+      "loss": 0.05582311004400253
+    },
+    {
+      "epoch": 22,
+      "loss": 0.05537684541195631
+    },
+    {
+      "epoch": 23,
+      "loss": 0.05499492275218169
+    },
+    {
+      "epoch": 24,
+      "loss": 0.054890954246123634
+    },
+    {
+      "epoch": 25,
+      "loss": 0.05455659733464321
+    },
+    {
+      "epoch": 26,
+      "loss": 0.05421337578445673
+    },
+    {
+      "epoch": 27,
+      "loss": 0.05415530658016602
+    },
+    {
+      "epoch": 28,
+      "loss": 0.05362403144439062
+    },
+    {
+      "epoch": 29,
+      "loss": 0.053622224368155
+    },
+    {
+      "epoch": 30,
+      "loss": 0.05320762377232313
+    },
+    {
+      "epoch": 31,
+      "loss": 0.05271482188254595
+    },
+    {
+      "epoch": 32,
+      "loss": 0.05229278498639663
+    },
+    {
+      "epoch": 33,
+      "loss": 0.052009896375238895
+    },
+    {
+      "epoch": 34,
+      "loss": 0.05100360823174318
+    },
+    {
+      "epoch": 35,
+      "loss": 0.05016899574548006
+    },
+    {
+      "epoch": 36,
+      "loss": 0.04953988424191872
+    },
+    {
+      "epoch": 37,
+      "loss": 0.049198609155913196
+    },
+    {
+      "epoch": 38,
+      "loss": 0.04812405755122503
+    },
+    {
+      "epoch": 39,
+      "loss": 0.04784798342734575
+    },
+    {
+      "epoch": 40,
+      "loss": 0.04717718716710806
+    }
+  ],
+  "validation": {
+    "count": 256,
+    "rmse": {
+      "euler": 0.0319749696132875,
+      "midpoint": 0.00425905892412467,
+      "rk4": 3.1219833301061685e-05,
+      "engram": 0.015078475178252313,
+      "jepa": 0.011163215389247999,
+      "jepa_memory_disabled": 0.024284546836560676,
+      "network": 3.1219833301061685e-05
+    },
+    "validator_acceptance_rate": 0.99609375,
+    "latent_std_mean": 0.6964197754859924,
+    "selected_agents": {
+      "rk4": 256
+    },
+    "note": "Memory-disabled is an inference ablation of the same trained weights, not an independently trained baseline."
+  },
+  "test": {
+    "count": 512,
+    "rmse": {
+      "euler": 0.03438939799998201,
+      "midpoint": 0.005055612107987551,
+      "rk4": 4.075269209422835e-05,
+      "engram": 0.016699517137117967,
+      "jepa": 0.012007426031469209,
+      "jepa_memory_disabled": 0.025605736731985306,
+      "network": 4.075269209422835e-05
+    },
+    "validator_acceptance_rate": 0.9921875,
+    "latent_std_mean": 0.7028384804725647,
+    "selected_agents": {
+      "rk4": 512
+    },
+    "note": "Memory-disabled is an inference ablation of the same trained weights, not an independently trained baseline."
+  },
+  "limitations": [
+    "Synthetic independent transitions from one known linear ODE family; no real-world validation.",
+    "Physics specialists know the governing equations; this is not a fair test of ML versus unknown physics.",
+    "Hybrid JEPA objective includes supervised state readout and variance/covariance regularization.",
+    "Fixed final epoch; validation and test samples are never inserted into memory or used for optimization.",
+    "No claim of general recursive self-improvement, universal correction, or biological fidelity."
+  ]
+}
